@@ -135,31 +135,49 @@ PROJECT/
 
 ### Home Page
 
-![Home Page](screenshots/home-page.png)
+![Home Page](screenshots/home.png)
 
 ---
 
 ### Restaurant Listing
 
-![Restaurant Listing](screenshots/restaurant-listing.png)
+![Restaurant Listing](screenshots/restaurant.png)
+
+---
+
+### Sign-Up Page
+
+![Sign-Up Page](screenshots/signup.png)
 
 ---
 
 ### Login Page
 
-![Login Page](screenshots/login-page.png)
+![Login Page](screenshots/login.png)
+
+---
+
+### Cuisine List
+
+![Cuisine List](screenshots/cuisine.png)
 
 ---
 
 ### Table Booking Page
 
-![Table Booking Page](screenshots/table-booking-page.png)
+![Table Booking Page](screenshots/table-booking.png)
 
 ---
 
 ### Rating & Review Page
 
-![Rating & Review Page](screenshots/rating-review-page.png)
+![Rating Page](screenshots/rating.png)
+
+---
+
+### Contact-Us Page
+
+![Contact-Us Page](screenshots/contact.png)
 
 ---
 
