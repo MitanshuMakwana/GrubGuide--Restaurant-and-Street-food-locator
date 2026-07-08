@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="explore">
+
+  <!-- Navbar will be loaded here dynamically -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+        <img src="images/lgttt.png" alt="logo">
+    </a>
+    <ul class="menu">
+        <li style="--i:0"><a href="index.html">Home</a></li>
+        <li style="--i:1" class="dropdown">
+            <a href="#" id="selected-location">Location &#9662;</a>
+            <ul class="dropdown-content">
+                <!-- Ahmedabad -->
+                <li class="sub-dropdown">
+                    <a href="#">Ahmedabad &#9656;</a>
+                    <ul class="sub-dropdown-content">
+                        <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                        <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                        <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                        <li><a href="#" onclick="setLocation('Ashram Road')">Ashram Road</a></li>
+                        <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                        <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                        <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                    </ul>
+                </li>
+                <!-- Gandhinagar -->
+                <li class="sub-dropdown">
+                    <a href="#">Gandhinagar &#9656;</a>
+                    <ul class="sub-dropdown-content">
+                        <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                        <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                        <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                        <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                        <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+        <li style="--i:2"><a href="login.html">Login</a></li>
+        <li style="--i:3"><a href="register.html">Sign-Up</a></li>
+    </ul>
+</nav>
+
+  <!-- Left Side for Street Food -->
+  <div class="left">
+    <div class="box street-food" id="streetFoodBox">
+      <a href="street-food.html"><img src="images/445hfghfh.jpg"></a>
+    </div>
+    <div class="label">Street Food</div>
+  </div>
+
+  <!-- Vertical Divider -->
+  <div class="divider"></div>
+
+  <!-- Right Side for Restaurant -->
+  <div class="right">
+    <div class="box restaurant" id="restaurantBox">
+      <a href="restaurant-food.html"><img src="images/77 (1).jpg"></a>
+    </div>
+    <div class="label">Restaurant</div>
+  </div>
+
+  <script>
+    // Load Navbar dynamically
+    fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar').innerHTML = data;
+            
+            // After navbar loads, set the location
+            const savedLocation = localStorage.getItem('selectedLocation');
+            if (savedLocation) {
+                document.getElementById('locationButton').innerHTML = savedLocation + ' &#9662;';
+            }
+
+            // Reattach event listeners for location selection
+            document.querySelectorAll('.dropdown-content a').forEach(item => {
+                item.addEventListener('click', function () {
+                    const selectedLocation = this.textContent;
+                    localStorage.setItem('selectedLocation', selectedLocation);
+                    document.getElementById('locationButton').innerHTML = selectedLocation + ' &#9662;';
+                });
+            });
+        })
+        .catch(error => console.error('❌ Error loading navbar:', error));
+
+         // Function to set selected location in localStorage and update navbar text
+    function setLocation(locationName) {
+      localStorage.setItem('selectedLocation', locationName);
+      updateLocation();
+  }
+
+  // Function to update the location text in navbar on all pages
+  function updateLocation() {
+      const locationText = document.getElementById('selected-location');
+      const storedLocation = localStorage.getItem('selectedLocation');
+      
+      if (storedLocation) {
+          locationText.innerHTML = storedLocation + ' &#9662;'; // Update dropdown text
+      }
+  }
+
+  // Call updateLocation() when page loads
+  document.addEventListener('DOMContentLoaded', updateLocation);
+</script>
+
+  <!-- <script src="main.js"></script> -->
+</body>
+</html>

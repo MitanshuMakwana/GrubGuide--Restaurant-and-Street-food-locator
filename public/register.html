@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Page</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="register">
+    <!-- <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--i:0"><a href="index.html">Home</a></li>
+            <li style="--i:1" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content"> -->
+                    <!-- Ahmedabad -->
+                    <!-- <li class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('SG Highway')">SG Highway</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                        </ul>
+                    </li> -->
+                    <!-- Gandhinagar -->
+                    <!-- <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:2"><a href="login.html">Login</a></li>
+            <li style="--i:3"><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav> -->
+    <div class="register-container">
+        <form id="registerForm">
+            <h2>Sign-Up</h2>
+
+            <!-- First Name and Last Name -->
+            <div class="registerBox-row">
+                <div class="registerBox">
+                    <label for="first-name">First Name</label>
+                    <input type="text" id="first-name" placeholder="First Name" required>
+                </div>
+                <div class="registerBox">
+                    <label for="last-name">Last Name</label>
+                    <input type="text" id="last-name" placeholder="Last Name" required>
+                </div>
+            </div>
+
+            <!-- Email and Phone -->
+            <div class="registerBox-row">
+                <div class="registerBox">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Email Address (abc@gmail.com)" required>
+                </div>
+                <div class="registerBox">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" placeholder="Phone Number" value="+91" required>
+                </div>
+            </div>
+
+            <!-- Username and Password -->
+            <div class="registerBox-row">
+                <div class="registerBox">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Username (unique)" required>
+                </div>
+                <div class="registerBox password-container">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <span class="eye-icon" onclick="togglePasswordVisibility()">👁️</span>
+                        <input type="password" id="password" placeholder="Password (6-8 characters)" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Remember Me -->
+            <div class="remember_me">
+                <label><input type="checkbox"> Remember Me</label>
+            </div>
+
+            <!-- Register Button -->
+            <button type="submit" class="btn">Sign-Up</button>
+
+            <!-- Login Link -->
+            <div class="lgn">
+                <p>Already have an account? <a href="login.html">Login</a></p>
+            </div>
+        </form>
+    </div>
+<script>
+    document.getElementById('registerForm').addEventListener('submit', async function (event) {
+        event.preventDefault(); // Prevent default form submission
+    
+        // Get form data
+        const firstName = document.getElementById('first-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const username = document.getElementById('username').value.trim();
+        const password = document.getElementById('password').value.trim();
+    
+        // Validate password (exactly 8 characters, at least one letter, one number, one special symbol)
+        const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8}$/;
+        if (!passwordRegex.test(password)) {
+            alert('❌ Password must be exactly 8 characters long and include at least one letter, one number, and one special character.');
+            return;
+        }
+    
+        // Validate phone number format (must start with "+91" and contain exactly 10 digits after it)
+        const phoneRegex = /^\+91\d{10}$/;
+        if (!phoneRegex.test(phone)) {
+            alert('❌ Phone number must start with +91 and have exactly 10 digits after it.');
+            return;
+        }
+    
+        // Prepare data for sending
+        const userData = { firstName, lastName, email, phone, username, password };
+    
+        try {
+            // Check if username already exists
+            const usernameCheckResponse = await fetch(`http://localhost:3000/api/check-username?username=${username}`);
+            if (!usernameCheckResponse.ok) throw new Error('Failed to check username');
+    
+            const usernameCheckData = await usernameCheckResponse.json();
+            if (usernameCheckData.exists) {
+                alert('❌ Username is already taken. Please choose another one.');
+                return;
+            }
+    
+            // Proceed with registration
+            const response = await fetch('http://localhost:3000/api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData),
+            });
+    
+            const data = await response.json();
+    
+            if (response.ok) {
+                alert('✅ Registration successful! Please verify your phone number.');
+                window.location.href = 'index.html'; // Redirect to OTP page
+            } else {
+                throw new Error(data.error || 'Unknown registration error');
+            }
+        } catch (error) {
+            console.error('Error during registration:', error);
+            alert(`❌ ${error.message}`);
+        }
+    });
+    
+    // Restrict Password Input to Exactly 8 Characters
+    document.getElementById('password').addEventListener('input', function (e) {
+        if (e.target.value.length > 8) {
+            e.target.value = e.target.value.slice(0, 8); // Limit input to 8 characters
+        }
+    });
+    
+    // Toggle Password Visibility
+    function togglePasswordVisibility() {
+        const passwordInput = document.getElementById('password');
+        passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+    }
+    
+    // Improved Phone Number Input Handling
+    document.getElementById('phone').addEventListener('input', function (e) {
+        let value = e.target.value;
+    
+        if (!value.startsWith('+91')) {
+            value = '+91' + value.replace(/\D/g, '');
+        }
+    
+        value = value.replace(/[^\d+]/g, '');
+        let numberPart = value.slice(3).replace(/\D/g, '');
+    
+        if (numberPart.length > 10) {
+            numberPart = numberPart.slice(0, 10);
+        }
+    
+        e.target.value = '+91' + numberPart;
+    
+        setTimeout(() => {
+            e.target.setSelectionRange(e.target.value.length, e.target.value.length);
+        }, 0);
+    });
+    
+    // Prevent backspace from deleting "+91"
+    document.getElementById('phone').addEventListener('keydown', function (e) {
+        const value = e.target.value;
+        if (e.key === 'Backspace' && value.length <= 3) {
+            e.preventDefault();
+        }
+    });
+    
+     // Function to set selected location in localStorage and update navbar text
+     function setLocation(locationName) {
+        localStorage.setItem('selectedLocation', locationName);
+        updateLocation();
+    }
+
+    // Function to update the location text in navbar on all pages
+    function updateLocation() {
+        const locationText = document.getElementById('selected-location');
+        const storedLocation = localStorage.getItem('selectedLocation');
+        
+        if (storedLocation) {
+            locationText.innerHTML = storedLocation + ' &#9662;'; // Update dropdown text
+        }
+    }
+
+    // Call updateLocation() when page loads
+    document.addEventListener('DOMContentLoaded', updateLocation);
+    
+</script>   
+</body>
+</html>

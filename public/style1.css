@@ -1,0 +1,171 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(165deg, #1a1a1a, #140c16);
+    /* background: radial-gradient(ellipse, #1a1a1a, #000000); */
+
+    
+    justify-items: center;
+    align-items: center;
+    display: flex;
+
+}
+
+/* Main container */
+.pan-loader {
+    width: 180px;
+    height: 180px;
+    margin: 300px auto;
+    position: relative;
+    left: 2%;
+}
+
+/* Bubble styles */
+.bubble {
+    position: absolute;
+    bottom: 185px; /* Start at the base of the pan */
+    left: 30%; /* Center horizontally */
+    transform: translateX(-50%); /* Adjust horizontal centering */
+    background: rgb(255, 255, 255); /* Bubble color */
+    border-radius: 50%;
+    opacity: 0; /* Initially invisible */
+    animation: bubble-rise 3s linear infinite;
+}
+
+/* Different bubble sizes */
+.bubble:nth-child(1) {
+    width: 12px;
+    height: 12px;
+    animation-delay: 0.2s;
+}
+
+.bubble:nth-child(2) {
+    width: 15px;
+    height: 15px;
+    animation-delay: 0.8s;
+}
+
+.bubble:nth-child(3) {
+    width: 10px;
+    height: 10px;
+    animation-delay: 1.2s;
+}
+
+.bubble:nth-child(4) {
+    width: 18px;
+    height: 18px;
+    animation-delay: 1.8s;
+}
+
+.bubble:nth-child(5) {
+    width: 8px;
+    height: 8px;
+    animation-delay: 2.4s;
+}
+
+.bubble:nth-child(6) {
+    width: 14px;
+    height: 14px;
+    animation-delay: 3s;
+}
+
+.bubble:nth-child(7) {
+    width: 11px;
+    height: 11px;
+    animation-delay: 3.5s;
+}
+
+.bubble:nth-child(8) {
+    width: 20px;
+    height: 20px;
+    animation-delay: 4s;
+}
+
+/* Pan container */
+.pan-container {
+    display: flex;
+    width: 100%;
+    animation: pan 2s infinite;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Pan design */
+.pan {
+    width: 120px;
+    height: 20px;
+    background: black; /* Black pan color */
+    border-radius: 50%;
+    border-bottom-right-radius: 80px;
+    border-bottom-left-radius: 80px;
+    z-index: 1;
+    
+}
+
+/* Handle design */
+.handle {
+    width: 40%;
+    height: 10px;
+    background: rgb(0, 0, 0);
+    border-radius: 10px;
+}
+
+/* Shadow effect */
+.shadow {
+    position: relative;
+    top: 15%;
+    left: 15%;
+    width: 30%;
+    height: 8px;
+    background: rgb(70, 52, 52); /* Grey shadow */
+    border-radius: 20px;
+    animation: shadow 2s infinite;
+}
+
+/* Bubble rise animation */
+@keyframes bubble-rise {
+    0% {
+        transform: translateY(0); /* Start at pan */
+        opacity: 0; /* Invisible */
+    }
+    20% {
+        opacity: 1; /* Fade in */
+    }
+    100% {
+        transform: translateY(-150px); /* Move up */
+        opacity: 0; /* Fade out */
+    }
+}
+
+/* Shadow animation */
+@keyframes shadow {
+    0% {
+        width: 30%;
+    }
+    50% {
+        width: 40%;
+        left: 20px;
+    }
+    100% {
+        width: 30%;
+    }
+}
+
+/* Pan movement animation */
+@keyframes pan {
+    0% {
+        transform: rotate(0deg);
+        transform-origin: top right;
+    }
+    10% {
+        transform: rotate(-2deg);
+        transform-origin: top right;
+    }
+    50% {
+        transform: rotate(15deg);
+        transform-origin: top right;
+    }
+    100% {
+        transform: rotate(0deg);
+    }
+}

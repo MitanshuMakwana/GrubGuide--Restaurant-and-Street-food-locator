@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page | Restaurant Locator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+    <!-- Navbar will be loaded dynamically here -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--i:0"><a href="index.html">Home</a></li>
+            <li style="--i:1" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content">
+                    <!-- Ahmedabad -->
+                    <li class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('Ashram Road')">Ashram Road</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                            <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                            <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                        </ul>
+                    </li>
+                    <!-- Gandhinagar -->
+                    <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:2" id="login-link"><a href="login.html">Login</a></li>
+            <li style="--i:3" id="signup-link"><a href="register.html">Sign-Up</a></li>
+        
+            <!-- Profile Icon -->
+            <!-- <li style="--i:4" class="profile-container" id="profile-section" style="display: none;">
+                <div id="profileIcon" class="profile-icon">G</div>
+                <div id="dropdownMenu" class="dropdown-menu">
+                    <a href="#" id="logout-option">Logout</a>
+                </div>
+            </li> -->
+        </ul>
+        
+    </nav>
+    <section class="home" id="home">
+        <div class="home-txt">
+            <h1>Your <span>Guide</span>,<br>
+                to <span>Locate</span> Food
+            </h1>
+            <h3><span>Discover</span> • <span>Dine</span> • <span>Delight</span></h3>
+            <a href="explore.html"><button id="button">Explore</button></a>    
+        </div>
+    </section>
+    <div class="footer">
+        <!-- Link Container: Vision, Our Team, About Us, Contact Us in one row -->
+        <div class="link-container">
+            <div class="link">
+                <h4>Vision</h4>
+                <p>Our vision is to provide a platform where people can easily find and locate their favorite food, with seamless search and navigation options.</p>
+            </div>
+    
+            <div class="link">
+                <h4>About Us</h4>
+                <p>We are a passionate team of food enthusiasts and tech experts working together to bring the best dining experiences to your fingertips. Our platform helps you discover restaurants based on your preferences and location.</p>
+            </div>
+    
+            <div class="link">
+                <h4>Our Team</h4>
+                <p>We are a dedicated team of professionals passionate about food and technology, working to make your dining experience better.</p>
+            </div>
+    
+            <div class="link">
+                <h4>Contact Us</h4>
+                <h2>Get in touch with us</h2>
+                <p>For any queries, feel free to reach out to us. We are happy to help you.</p>
+                <button class="btn" onclick="window.location.href='contact.html'">Contact</button>
+                <!-- <button class="btn" onclick="window.location.href='joinus.html'">Join Us</button> -->
+
+            </div>
+        </div>
+    
+       
+        
+      
+        <div class="image-row">
+            <img src="images/kcharcoal.jpeg" alt="Image 1">
+            <img src="images/chinahouse.jpg" alt="Image 2">
+            <img src="images/tinello.jpeg" alt="Image 3">
+            <img src="images/ital.jpg" alt="Image 4">
+        </div>
+        
+
+        <div class="social-icons">
+            <a href="https://accounts.google.com/ServiceLogin" target="_blank"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/login/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/i/flow/login" target="_blank"><i class="fab fa-x-twitter"></i></a> <!-- X (Twitter) -->
+            <a href="https://www.instagram.com/accounts/login/" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/login" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+        
+        <p>&copy; 2025 Grub Guide Restaurant Locator. All rights reserved.</p>
+    </div>
+
+    <script>
+        function loadNavbar() {
+            fetch("navbar.html")
+                .then(response => response.text())
+                .then(data => {
+                    document.getElementById("navbar-container").innerHTML = data;
+                    attachNavbarEventListeners();
+                    updateNavbarLocation();
+                })
+                .catch(error => console.error("Error loading navbar:", error));
+        }
+
+        function attachNavbarEventListeners() {
+            const locationBtn = document.getElementById('location-btn');
+            const locationLinks = document.querySelectorAll('.dropdown-content a');
+
+            locationLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const city = e.target.getAttribute('data-city');
+                    const area = e.target.getAttribute('data-area');
+
+                    localStorage.setItem("selectedCity", city);
+                    localStorage.setItem("selectedArea", area);
+
+                    locationBtn.textContent = `${city} - ${area}`;
+                    updateRestaurants(city, area);
+                });
+            });
+
+            locationBtn.addEventListener('click', () => {
+                const dropdownContent = document.querySelector('.dropdown-content');
+                dropdownContent.style.display = dropdownContent.style.display === 'block' ? 'none' : 'block';
+            });
+        }
+
+        function updateNavbarLocation() {
+            const city = localStorage.getItem("selectedCity");
+            const area = localStorage.getItem("selectedArea");
+
+            if (city && area) {
+                document.getElementById('location-btn').textContent = `${city} - ${area}`;
+                updateRestaurants(city, area);
+            }
+        }
+
+        function updateRestaurants(city, area) {
+            fetch(`/api/restaurants?city=${city}&area=${area}`)
+                .then(response => response.json())
+                .then(data => {
+                    const restaurantList = document.getElementById('restaurant-list');
+                    if (restaurantList) {
+                        restaurantList.innerHTML = '';
+                        data.restaurants.forEach(restaurant => {
+                            const li = document.createElement('li');
+                            li.textContent = restaurant;
+                            restaurantList.appendChild(li);
+                        });
+                    }
+                })
+                .catch(error => console.error("Error fetching restaurants:", error));
+        }
+
+        document.addEventListener("DOMContentLoaded", loadNavbar);
+
+        fetch('/api/check-auth')
+    .then(res => res.json())
+    .then(data => {
+        if (!data.authenticated) {
+            window.location.href = 'login.html';
+        }
+    })
+    .catch(error => console.error('Auth check error:', error));
+
+
+     // Function to set selected location in localStorage and update navbar text
+     function setLocation(locationName) {
+        localStorage.setItem('selectedLocation', locationName);
+        updateLocation();
+    }
+
+    // Function to update the location text in navbar on all pages
+    function updateLocation() {
+        const locationText = document.getElementById('selected-location');
+        const storedLocation = localStorage.getItem('selectedLocation');
+        
+        if (storedLocation) {
+            locationText.innerHTML = storedLocation + ' &#9662;'; // Update dropdown text
+        }
+    }
+
+    // Call updateLocation() when page loads
+    document.addEventListener('DOMContentLoaded', updateLocation);
+  
+
+
+    
+</script>
+</body>
+</html> 
+

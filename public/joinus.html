@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link to your existing CSS -->
+</head>
+<body>
+    <div class="joinus-container">
+        <h2>Join Us</h2>
+        <form id="joinUsForm" enctype="multipart/form-data">
+            <label for="name">Restaurant Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="type">Type</label>
+            <select id="type" name="type" required>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Street Food">Street Food</option>
+            </select>
+
+            <label for="cuisine">Cuisine</label>
+            <select id="cuisine" name="cuisine" required>
+                <option value="Italian">Italian</option>
+                <option value="Chinese">Chinese</option>
+                <option value="Gujarati">Gujarati</option>
+                <option value="Mexican">Mexican</option>
+                <option value="Indian">Indian</option>
+            </select>
+
+            <label for="city">City</label>
+            <select id="city" name="city" required onchange="updateAreas()">
+                <option value="">Select City</option>
+                <option value="Ahmedabad">Ahmedabad</option>
+                <option value="Gandhinagar">Gandhinagar</option>
+            </select>
+
+            <label for="area">Area</label>
+            <select id="area" name="area" required>
+                <option value="">Select Area</option>
+            </select>
+
+            <label for="contact">Contact Number</label>
+            <input type="text" id="contact" name="contact" required placeholder="Enter contact number">
+
+            <label for="timing">Restaurant Timing</label>
+            <input type="text" id="timing" name="timing" required placeholder="e.g. 10 AM - 11 PM">
+
+            <label for="image">Upload Image</label>
+            <input type="file" id="image" name="image" accept="image/*" required>
+
+            <button type="submit">Register</button>
+
+        </form>
+    </div>
+
+    <script>
+        // 📌 Areas based on city selection
+        const areaOptions = {
+            "Ahmedabad": ["Sindhu Bhavan", "Navrangpura", "Satellite", "Ashram Road", "New CG Road"],
+            "Gandhinagar": ["Sargasan", "Kudasan", "GIFT City", "GH4", "Infocity"]
+        };
+
+        function updateAreas() {
+            const city = document.getElementById("city").value;
+            const areaSelect = document.getElementById("area");
+            areaSelect.innerHTML = '<option value="">Select Area</option>';
+
+            if (city && areaOptions[city]) {
+                areaOptions[city].forEach(area => {
+                    let option = document.createElement("option");
+                    option.value = area;
+                    option.textContent = area;
+                    areaSelect.appendChild(option);
+                });
+            }
+        }
+
+        document.getElementById("joinUsForm").addEventListener("submit", async function (e) {
+            e.preventDefault(); // Prevents default form submission
+        
+            const formData = new FormData(this);
+        
+            try {
+                const response = await fetch("/api/register-restaurant", {
+                    method: "POST",
+                    body: formData
+                });
+        
+                const result = await response.json();
+                if (result.success) {
+                    alert("Restaurant registered successfully!");
+                    window.location.href = "index.html"; // Redirect to home
+                } else {
+                    alert("Error: " + result.message);
+                }
+            } catch (error) {
+                console.error("Request failed:", error);
+                alert("Something went wrong. Please try again.");
+            }
+        });
+        
+    </script>
+</body>
+</html>

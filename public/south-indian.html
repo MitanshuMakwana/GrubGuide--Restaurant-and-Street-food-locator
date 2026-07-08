@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>South Indian Restaurants</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="body-restaurant">
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--0:0" class="dropdown">
+                <a href="#">Cuisines &#9662;</a>
+                <ul class="dropdown-content">
+                    <li><a href="chinese.html">Chinese</a></li>
+                    <li><a href="italian.html">Italian</a></li>
+                    <li><a href="gujarati.html">Gujarati</a></li>
+                    <li><a href="continental.html">Mexican</a></li>
+                    <li><a href="south-indian.html">South-Indian</a></li>
+                    <li><a href="punjabi.html">Punjabi</a></li>
+                    <li><a href="street-food.html">Street Food</a></li>
+                </ul>
+            </li>
+            <li style="--i:1"><a href="index.html">Home</a></li>
+            <li style="--i:2" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content">
+                    <!-- Ahmedabad -->
+                    <li  style="--i:3" class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('Ashram Road')">Ashram Road</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                            <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                            <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                        </ul>
+                    </li>
+                    <!-- Gandhinagar -->
+                    <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:4"><a href="login.html">Login</a></li>
+            <li style="--i:5"><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav>
+    <img src="images/p2.jpg" class="rotating">
+     <!-- <div class="title"><h1>Italian Restaurant</h1></div> -->
+     <div class="restaurant-container">
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/dosa-king.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Dosa King</div>
+                <div class="restaurant-location">Shivranjani Cross Road, Satellite, Ahmedabad, Gujarat</div>
+                <div class="restaurant-timing">Open: 9:00 AM - 11:00 PM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/royal-dosa.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Royal Dosa</div>
+                <div class="restaurant-location">Ground Floor, Venus Atlantis, Prahlad Nagar, Ahmedabad, Gujarat</div>
+                <div class="restaurant-timing">Open: 8:30 AM - 10:30 PM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/maeva.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Maeva</div>
+                <div class="restaurant-location">Opp. Reliance Smart, Kudasan, Gandhinagar, Gujarat</div>
+                <div class="restaurant-timing">Open: 10:00 AM - 11:00 PM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/rajwadi-dosa.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Rajwadi Dosa</div>
+                <div class="restaurant-location">Near Townhall, Ellis Bridge, Ashram Road, Ahmedabad, Gujarat</div>
+                <div class="restaurant-timing">Open: 7:00 AM - 12:00 AM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/south-special.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">South Special</div>
+                <div class="restaurant-location">SG Road, Near Zydus Hospital, Sargasan, Gandhinagar, Gujarat</div>
+                <div class="restaurant-timing">Open: 6:30 AM - 11:00 PM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/madras-special.jpg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Madras Special</div>
+                <div class="restaurant-location">Tower One, GIFT City, Gandhinagar, Gujarat</div>
+                <div class="restaurant-timing">Open: 7:00 AM - 10:30 PM</div>
+                <div class="restaurant-actions">
+                    <button class="action-button view-btn">View</button>
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menu Popup Modal -->
+<div id="menuModal" class="menu-modal" style="display: none;">
+    <span class="close" onclick="closeMenuModal()">&times;</span>
+    <img class="menu-modal-content" id="menuImage" src="" alt="Menu Image">
+</div>
+
+<script>
+    const restaurants = [
+    {
+        name: "Dosa King",
+        location: "Ahmedabad",
+        area: "Satellite",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr1.jpeg",
+        address: "Shivranjani Cross Road, Satellite, Ahmedabad, Gujarat",
+        timing: "Open: 9:00 AM - 11:00 PM",
+    },
+    {
+        name: "Royal Dosa",
+        location: "Ahmedabad",
+        area: "Prahlad Nagar",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr2.jpeg",
+        address: "Ground Floor, Venus Atlantis, Prahlad Nagar, Ahmedabad, Gujarat",
+        timing: "Open: 8:30 AM - 10:30 PM",
+    },
+    {
+        name: "Maeva",
+        location: "Gandhinagar",
+        area: "Kudasan",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr3.jpeg",
+        address: "Opp. Reliance Smart, Kudasan, Gandhinagar, Gujarat",
+        timing: "Open: 10:00 AM - 11:00 PM",
+    },
+    {
+        name: "Rajwadi Dosa",
+        location: "Ahmedabad",
+        area: "Ashram Road",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr4.jpeg",
+        address: "Near Townhall, Ellis Bridge, Ashram Road, Ahmedabad, Gujarat",
+        timing: "Open: 7:00 AM - 12:00 AM",
+    },
+    {
+        name: "South Special",
+        location: "Gandhinagar",
+        area: "Sargasan",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr5.jpeg",
+        address: "SG Road, Near Zydus Hospital, Sargasan, Gandhinagar, Gujarat",
+        timing: "Open: 6:30 AM - 11:00 PM",
+    },
+    {
+        name: "Madras Special",
+        location: "Gandhinagar",
+        area: "GIFT City",
+        cuisine: "South Indian",
+        type: "Restaurant",
+        image: "images/sr6.jpeg",
+        address: "Tower One, GIFT City, Gandhinagar, Gujarat",
+        timing: "Open: 7:00 AM - 10:30 PM",
+    }
+];
+
+function displayRestaurants(selectedArea = null) {
+    const container = document.querySelector(".restaurant-container");
+    if (!container) return;
+    container.innerHTML = "";
+
+    let filteredRestaurants = restaurants;
+    if (selectedArea && selectedArea !== "Location") {
+        filteredRestaurants = restaurants.filter(restaurant => restaurant.area === selectedArea);
+    }
+
+    if (filteredRestaurants.length === 0) {
+        container.innerHTML = `<p>No restaurants found in ${selectedArea}.</p>`;
+        return;
+    }
+
+    filteredRestaurants.forEach(restaurant => {
+        const card = `
+        <div class="restaurant-card" data-name="${restaurant.name}" style="position: relative;">
+            <!-- Top-right corner rating display -->
+            <div class="overall-rating" id="rating-${restaurant.name}">
+                <span class="star">&#9733;</span> Loading...
+            </div>
+            <div class="restaurant-image">
+                <img src="${restaurant.image}">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">${restaurant.name}</div>
+                <div class="restaurant-location">${restaurant.address}</div>
+                <div class="restaurant-timing">${restaurant.timing}</div>
+                <div class="restaurant-actions">
+                    
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn" onclick="redirectToRating('${restaurant.name}')">Rating</button>
+                </div>
+            </div>
+        </div>
+        `;
+
+        container.innerHTML += card;
+
+        // Fetch and update restaurant rating
+        fetchRestaurantRating(restaurant.name);
+    });
+}
+
+// 📌 Fetch overall rating from the database
+function fetchRestaurantRating(restaurantName) {
+    fetch(`http://localhost:3000/api/get-rating/${restaurantName}`)
+        .then(response => response.json())
+        .then(data => {
+            const ratingElement = document.getElementById(`rating-${restaurantName}`);
+            if (ratingElement) {
+                ratingElement.innerHTML = `<span class="star">&#9733;</span> ${data.avgRating || "No ratings"}`;
+            }
+        })
+        .catch(error => console.error(`❌ Error fetching rating for ${restaurantName}:`, error));
+}
+
+// 📌 Redirect to rating page
+function redirectToRating(restaurantName) {
+    localStorage.setItem("ratingRestaurant", restaurantName);
+    localStorage.setItem("previousPage", window.location.href);
+    window.location.href = "rating.html";
+}
+
+function redirectToBooking() {
+    localStorage.setItem("previousPage", window.location.href); // ✅ Store the current page
+    window.location.href = "table-booking.html"; // ✅ Redirect to booking page
+}
+
+
+// 📌 Location Selection Functions
+function toggleLocation() {
+    const currentLocation = localStorage.getItem("selectedLocation") || "Location";
+    if (currentLocation !== "Location") {
+        localStorage.setItem("selectedLocation", "Location");
+        updateLocation("Location");
+    }
+}
+
+function setLocation(locationName) {
+    const currentLocation = localStorage.getItem("selectedLocation");
+    if (currentLocation === locationName) {
+        toggleLocation();
+    } else {
+        localStorage.setItem("selectedLocation", locationName);
+        updateLocation(locationName);
+    }
+}
+
+function updateLocation(locationName = "Location") {
+    const locationText = document.getElementById("selected-location");
+    if (!locationText) return;
+
+    locationText.innerHTML = `${locationName} &#9662;`;
+    displayRestaurants(locationName === "Location" ? null : locationName);
+}
+
+// 📌 Event Listeners for Location
+document.getElementById("selected-location").addEventListener("click", function () {
+    toggleLocation();
+});
+
+// 🚀 Load selected location and restaurants on page load
+document.addEventListener('DOMContentLoaded', () => {
+    const storedLocation = localStorage.getItem("selectedLocation") || "Location";
+    updateLocation(storedLocation);
+});
+
+// 📌 Button Click Event Listeners
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.restaurant-actions .action-button').forEach(button => {
+        button.addEventListener('click', function () {
+            this.parentElement.querySelectorAll('.action-button').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            if (this.classList.contains('view-btn')) {
+                window.location.href = "restaurant-details.html";
+            } else if (this.classList.contains('book-btn')) {
+                window.location.href = "table-booking.html";
+            }
+        });
+    });
+});
+  
+
+ // 📌 Menu Image Mapping (Add Your Menu Images Here)
+ const menuImages = {
+    "Dosa King": "images/SIR1.jpg",
+    "Royal Dosa": "images/SIR2.jpg",
+    "Maeva": "images/SIR3.jpg",
+    "Rajwadi Dosa": "images/SIR4.jpg",
+    "South Special": "images/SIR5.jpg",
+    "Madras Special": "images/SIR7.jpg",
+};
+
+// 📌 Function to Show the Menu Modal
+function showMenuModal(restaurantName) {
+    const menuImgSrc = menuImages[restaurantName];
+
+    if (menuImgSrc) {
+        document.getElementById("menuImage").src = menuImgSrc;
+        document.getElementById("menuModal").style.display = "flex";
+    } else {
+        alert("Menu not available!");
+    }
+}
+
+// 📌 Function to Close the Menu Modal
+function closeMenuModal() {
+    document.getElementById("menuModal").style.display = "none";
+    document.getElementById("menuImage").src = ""; // Reset image source when closing
+}
+
+// 📌 Attach Event Listeners to Menu Buttons
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.menu-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const restaurantName = this.closest('.restaurant-card').querySelector('.restaurant-name').innerText;
+            showMenuModal(restaurantName);
+        });
+    });
+
+    // 📌 Close Modal When Clicking Outside the Image
+    document.getElementById("menuModal").addEventListener("click", function (event) {
+        if (event.target === this) { // Check if clicked outside the menu image
+            closeMenuModal();
+        }
+    });
+});
+</script>
+</body>
+</html>

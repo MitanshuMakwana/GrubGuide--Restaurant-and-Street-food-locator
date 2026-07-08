@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Food Options</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="restaurant-food">
+
+    <!-- <div class="top-nav">
+        <a href="#" class="logo">Food Explorer</a>
+        <div class="nav-links">
+            <a href="#"><i class="fas fa-home"></i>Home</a>
+            <a href="#"><i class="fas fa-utensils"></i>Street Food</a>
+            <a href="#"><i class="fas fa-store"></i>Restaurants</a>
+            <a href="#"><i class="fas fa-info-circle"></i>About Us</a>
+            <a href="#"><i class="fas fa-envelope"></i>Contact</a>
+        </div>
+    </div> -->
+
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--i:0"><a href="street-food.html">Street Food</a></li>
+            <li style="--i:1"><a href="index.html">Home</a></li>
+            <li style="--i:2" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content">
+                    <!-- Ahmedabad -->
+                    <li class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('Ashram Road')">Ashram Road</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                            <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                            <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                        </ul>
+                    </li>
+                    <!-- Gandhinagar -->
+                    <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:3"><a href="login.html">Login</a></li>
+            <li style="--i:4"><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav>
+    <!-- <div class="back-button-container">
+        <button onclick="history.back()" class="back-btn">Back</button>
+    </div> -->
+    
+    <h1>Find the perfect restaurant for your taste</h1>
+
+    <div class="food-container">
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='chinese.html'" style="-i:0">
+                <img src="images/chinese.jpg" alt="Chinese Food">
+            </button>
+            <div class="food-label" style="-i:0">Chinese</div>
+        </div>
+
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='italian.html'" style="-i:1">
+                <img src="images/itare.png" alt="Italian Food">
+            </button>
+            <div class="food-label" style="-i:1">Italian</div>
+        </div>
+
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='south-indian.html'" style="-i:2">
+                <img src="images/southre.jpeg" alt="South Indian Food">
+            </button>
+            <div class="food-label" style="-i:2">South Indian</div>
+        </div>
+
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='punjabi.html'" style="-i:3">
+                <img src="images/pjbre.jpeg" alt="Punjabi Food">
+            </button>
+            <div class="food-label" style="-i:3">Punjabi</div>
+        </div>
+
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='gujarati.html'" style="-i:4">
+                <img src="images/gujre.jpg" alt="Gujarati Food">
+            </button>
+            <div class="food-label" style="-i:4">Gujarati</div>
+        </div>
+
+        <div class="food-item">
+            <button class="food-btn" onclick="location.href='continental.html'" style="-i:5">
+                <img src="images/contre.jpeg" alt="Continental Food">
+            </button>
+            <div class="food-label" style="-i:5">Mexican</div>
+        </div>
+    </div> 
+    <script src="main.js"></script>
+    <script>
+         // Function to set selected location in localStorage and update navbar text
+    function setLocation(locationName) {
+        localStorage.setItem('selectedLocation', locationName);
+        updateLocation();
+    }
+
+    // Function to update the location text in navbar on all pages
+    function updateLocation() {
+        const locationText = document.getElementById('selected-location');
+        const storedLocation = localStorage.getItem('selectedLocation');
+        
+        if (storedLocation) {
+            locationText.innerHTML = storedLocation + ' &#9662;'; // Update dropdown text
+        }
+    }
+
+    // Call updateLocation() when page loads
+    document.addEventListener('DOMContentLoaded', updateLocation);
+    </script>
+</body>
+</html>

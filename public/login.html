@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body id="login">
+    <!-- <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--i:0"><a href="index.html">Home</a></li>
+            <li style="--i:1" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content"> -->
+                    <!-- Ahmedabad -->
+                    <!-- <li class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('SG Highway')">SG Highway</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                        </ul>
+                    </li> -->
+                    <!-- Gandhinagar -->
+                    <!-- <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:2"><a href="login.html">Login</a></li>
+            <li style="--i:3"><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav> -->
+    <div class="login-container">
+        <form id="loginForm">
+            <h2>Login</h2>
+            <div class="inputBox">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Username (unique)" required>
+            </div>
+            <div class="inputBox">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Password (6-8 characters)" required>
+            </div>
+            <div class="remember_forget">
+                <a href="#">Forget Password?</a>
+            </div>
+            <button type="submit" class="btn">Login</button>
+            <div class="register">
+                <p>Don't have an account? <a href="register.html">Sign-Up</a></p>
+            </div>
+        </form>
+        
+    </div>
+ 
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const loginForm = document.getElementById('loginForm');
+            
+                if (!loginForm) {
+                    console.error("❌ Error: loginForm not found.");
+                    return;
+                }
+            
+                loginForm.addEventListener('submit', async function (event) {
+                    event.preventDefault(); // Prevent default form submission
+            
+                    const username = document.getElementById('username').value.trim();
+                    const password = document.getElementById('password').value.trim();
+            
+                    if (!username || !password) {
+                        alert("❌ Please enter both username and password.");
+                        return;
+                    }
+            
+                    try {
+                        const response = await fetch('http://localhost:3000/api/login', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ username, password }),
+                        });
+            
+                        const data = await response.json();
+            
+                        if (response.ok) {
+                            alert('✅ Login successful! Redirecting...');
+                            
+                            // Store user data in sessionStorage
+                            sessionStorage.setItem('user', JSON.stringify(data.user));
+            
+                            // Redirect to index.html
+                            window.location.href = 'index.html';
+                        } else {
+                            alert(`❌ ${data.error || 'Invalid login credentials'}`);
+                        }
+                    } catch (error) {
+                        console.error('❌ Error during login:', error);
+                        alert('❌ Failed to connect to the server');
+                    }
+                });
+            });
+
+             // Function to set selected location in localStorage and update navbar text
+    function setLocation(locationName) {
+        localStorage.setItem('selectedLocation', locationName);
+        updateLocation();
+    }
+
+    // Function to update the location text in navbar on all pages
+    function updateLocation() {
+        const locationText = document.getElementById('selected-location');
+        const storedLocation = localStorage.getItem('selectedLocation');
+        
+        if (storedLocation) {
+            locationText.innerHTML = storedLocation + ' &#9662;'; // Update dropdown text
+        }
+    }
+
+    // Call updateLocation() when page loads
+    document.addEventListener('DOMContentLoaded', updateLocation);  
+</script> 
+</body>
+</html>

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChineseStreet Food</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="body-restaurant">
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo">
+        </a>
+        <ul class="menu">
+            <li style="--0:0" class="dropdown">
+                <a href="#">Cuisines &#9662;</a>
+                <ul class="dropdown-content">
+                    <li><a href="chinesesf.html">Chinese Street Food</a></li>
+                    <li><a href="italiansf.html">Italian Street Food</a></li>
+                    <li><a href="gujaratisf.html">Gujarati Street Food</a></li>
+                    <li><a href="continentalsf.html">Mexican Street Food</a></li>
+                    <li><a href="south-indiansf.html">South-Indian Street Food</a></li>
+                    <li><a href="punjabisf.html">Punjabi Street Food</a></li>
+                    <li><a href="restaurant-food.html">Restaurant</a></li>
+                </ul>
+            </li>
+            <li style="--i:1"><a href="index.html">Home</a></li>
+            <li style="--i:2" class="dropdown">
+                <a href="#" id="selected-location">Location &#9662;</a>
+                <ul class="dropdown-content">
+                    <!-- Ahmedabad -->
+                    <li  style="--i:3" class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('Ashram Road')">Ashram Road</a></li>
+                            <li><a href="#" onclick="setLocation('New C.G. Road')">New C.G. Road</a></li>
+                            <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                            <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                        </ul>
+                    </li>
+                    <!-- Gandhinagar -->
+                    <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('GH-4')">GH-4</a></li>
+                            <li><a href="#" onclick="setLocation('Infocity')">Infocity</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li style="--i:4"><a href="login.html">Login</a></li>
+            <li style="--i:5"><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav>
+    <img src="images/p2.jpg" class="rotating">
+     <!-- <div class="title"><h1>Italian Restaurant</h1></div> -->
+    <div class="restaurant-container">
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/ml.jpeg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Shivam Chinese</div>
+                <div class="restaurant-location">Opp. Silver Heights, Near HL College, Navrangpura, Ahmedabad</div>
+                <div class="restaurant-timing">Open: 7:00 PM - 11:00 PM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/ml3.jpeg">
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Radhe Chinese</div>
+                <div class="restaurant-location"> Behind Bank of India, Sector 16, GH-4, Gandhinagar</div>
+                <div class="restaurant-timing">Open: 6:30 PM - 10:00 PM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Dragon's Bite</div>
+                <div class="restaurant-location">Opp. TCS office, Infocity, Gandhinagar, Gujarat</div>
+                <div class="restaurant-timing">Open: 7:00 PM - 1:00 AM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Street of Manchurian</div>
+                <div class="restaurant-location"> Opp. LD Engineering College, Near Law Garden Street, Navrangpura, Ahmedabad </div>
+                <div class="restaurant-timing">Open: 6:00 PM - 1:00 AM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Desi Manchurian Cart</div>
+                <div class="restaurant-location">Stall No. 7, Roadside Food Court, Near PDPU Road, Kudasan, Gandhinagar </div>
+                <div class="restaurant-timing">Open: 7:00 PM - 11:30 PM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">The Manchurian Stall</div>
+                <div class="restaurant-location">Shop 3, Shreeji Complex, GH4 Circle, Sector 14, Gandhinagar</div>
+                <div class="restaurant-timing">Open: 7:00 PM - 1:00 AM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">The Manchurian Stop</div>
+                <div class="restaurant-location">Shop No. 5, Crystal Arcade, Near Kotak Mahindra Bank, New CG Road, Ahmedabad</div>
+                <div class="restaurant-timing">Open: 7:00 PM - 1:00 AM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+        <div class="restaurant-card">
+            <div class="restaurant-image">
+                <img src="images/mainlane.jpg" >
+            </div>
+            <div class="restaurant-details">
+                <div class="restaurant-name">Chow Mein Corner</div>
+                <div class="restaurant-location">Opp. TGB Hotel, Sargasan Cross Road, Gandhinagar</div>
+                <div class="restaurant-timing">Open: 7:00 PM - 1:00 AM</div>
+                <div class="restaurant-actions">
+                    <!-- <button class="action-button view-btn">View</button> -->
+                    <button class="action-button menu-btn">Menu</button>
+                    <button class="action-button book-btn">Book a Table</button>
+                    <button class="action-button rate-btn">Rating</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Popup Modal -->
+<div id="menuModal" class="menu-modal" style="display: none;">
+    <span class="close" onclick="closeMenuModal()">&times;</span>
+    <img class="menu-modal-content" id="menuImage" src="" alt="Menu Image">
+</div>
+<script>
+    const restaurants = [
+    {
+        name: "Shivam Chinese",
+        location: "Ahmedabad",
+        area: "Navrangpura",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/ml.jpeg",
+        address: "Opp. Silver Heights, Near HL College, Navrangpura, Ahmedabad",
+        timing: "Open: 7:00 PM - 11:00 PM",
+    },
+    {
+        name: "Radhe Chinese",
+        location: "Gandhinagar",
+        area: "GH-4",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/ml3.jpeg",
+        address: "Behind Bank of India, Sector 16, GH-4, Gandhinagar",
+        timing: "Open: 6:30 PM - 10:00 PM",
+    },
+    {
+        name: "Dragon's Bite",
+        location: "Gandhinagar",
+        area: "Infocity",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Opp. TCS office, Infocity, Gandhinagar, Gujarat",
+        timing: "Open: 7:00 PM - 1:00 AM",
+    },
+    {
+        name: "Street of Manchurian",
+        location: "Ahmedabad",
+        area: "Navrangpura",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Opp. LD Engineering College, Near Law Garden Street, Navrangpura, Ahmedabad",
+        timing: "Open: 6:00 PM - 1:00 AM",
+    },
+    {
+        name: "Desi Manchurian Cart",
+        location: "Gandhinagar",
+        area: "Kudasan",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Stall No. 7, Roadside Food Court, Near PDPU Road, Kudasan, Gandhinagar",
+        timing: "Open: 7:00 PM - 11:30 PM",
+    },
+    {
+        name: "The Manchurian Stall",
+        location: "Gandhinagar",
+        area: "GH-4",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Shop 3, Shreeji Complex, GH4 Circle, Sector 14, Gandhinagar",
+        timing: "Open: 7:00 PM - 1:00 AM",
+    },
+    {
+        name: "The Manchurian Stop",
+        location: "Ahmedabad",
+        area: "New CG Road",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Shop No. 5, Crystal Arcade, Near Kotak Mahindra Bank, New CG Road, Ahmedabad",
+        timing: "Open: 7:00 PM - 1:00 AM",
+    },
+    {
+        name: "Chow Mein Corner",
+        location: "Gandhinagar",
+        area: "Sargasan",
+        cuisine: "Chinese",
+        type: "Street Food",
+        image: "images/mainlane.jpg",
+        address: "Opp. TGB Hotel, Sargasan Cross Road, Gandhinagar",
+        timing: "Open: 7:00 PM - 1:00 AM",
+    }
+];
+
+    
+    function displayRestaurants(selectedArea = null) {
+        const container = document.querySelector(".restaurant-container");
+        if (!container) return;
+        container.innerHTML = "";
+    
+        let filteredRestaurants = restaurants;
+        if (selectedArea && selectedArea !== "Location") {
+            filteredRestaurants = restaurants.filter(restaurant => restaurant.area === selectedArea);
+        }
+    
+        if (filteredRestaurants.length === 0) {
+            container.innerHTML = `<p>No restaurants found in ${selectedArea}.</p>`;
+            return;
+        }
+    
+        filteredRestaurants.forEach(restaurant => {
+            const card = `
+            <div class="restaurant-card" data-name="${restaurant.name}" style="position: relative;">
+                <!-- Top-right corner rating display -->
+                <div class="overall-rating" id="rating-${restaurant.name}">
+                    <span class="star">&#9733;</span> Loading...
+                </div>
+                <div class="restaurant-image">
+                    <img src="${restaurant.image}">
+                </div>
+                <div class="restaurant-details">
+                    <div class="restaurant-name">${restaurant.name}</div>
+                    <div class="restaurant-location">${restaurant.address}</div>
+                    <div class="restaurant-timing">${restaurant.timing}</div>
+                    <div class="restaurant-actions">
+                        <button class="action-button menu-btn">Menu</button>
+                        <button class="action-button book-btn">Book a Table</button>
+                        <button class="action-button rate-btn" onclick="redirectToRating('${restaurant.name}')">Rating</button>
+                    </div>
+                </div>
+            </div>
+            `;
+    
+            container.innerHTML += card;
+    
+            // Fetch and update restaurant rating
+            fetchRestaurantRating(restaurant.name);
+        });
+    }
+    
+    // 📌 Fetch overall rating from the database
+    function fetchRestaurantRating(restaurantName) {
+        fetch(`http://localhost:3000/api/get-rating/${restaurantName}`)
+            .then(response => response.json())
+            .then(data => {
+                const ratingElement = document.getElementById(`rating-${restaurantName}`);
+                if (ratingElement) {
+                    ratingElement.innerHTML = `<span class="star">&#9733;</span> ${data.avgRating || "No ratings"}`;
+                }
+            })
+            .catch(error => console.error(`❌ Error fetching rating for ${restaurantName}:`, error));
+    }
+    
+    // 📌 Redirect to rating page
+    function redirectToRating(restaurantName) {
+        localStorage.setItem("ratingRestaurant", restaurantName);
+        localStorage.setItem("previousPage", window.location.href);
+        window.location.href = "rating.html";
+    }
+
+    function redirectToBooking() {
+        localStorage.setItem("previousPage", window.location.href); // ✅ Store the current page
+        window.location.href = "table-booking.html"; // ✅ Redirect to booking page
+    }
+    
+    
+    // 📌 Location Selection Functions
+    function toggleLocation() {
+        const currentLocation = localStorage.getItem("selectedLocation") || "Location";
+        if (currentLocation !== "Location") {
+            localStorage.setItem("selectedLocation", "Location");
+            updateLocation("Location");
+        }
+    }
+    
+    function setLocation(locationName) {
+        const currentLocation = localStorage.getItem("selectedLocation");
+        if (currentLocation === locationName) {
+            toggleLocation();
+        } else {
+            localStorage.setItem("selectedLocation", locationName);
+            updateLocation(locationName);
+        }
+    }
+    
+    function updateLocation(locationName = "Location") {
+        const locationText = document.getElementById("selected-location");
+        if (!locationText) return;
+    
+        locationText.innerHTML = `${locationName} &#9662;`;
+        displayRestaurants(locationName === "Location" ? null : locationName);
+    }
+    
+    // 📌 Event Listeners for Location
+    document.getElementById("selected-location").addEventListener("click", function () {
+        toggleLocation();
+    });
+    
+    // 🚀 Load selected location and restaurants on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        const storedLocation = localStorage.getItem("selectedLocation") || "Location";
+        updateLocation(storedLocation);
+    });
+    
+    // 📌 Button Click Event Listeners
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('.restaurant-actions .action-button').forEach(button => {
+            button.addEventListener('click', function () {
+                this.parentElement.querySelectorAll('.action-button').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+    
+                if (this.classList.contains('view-btn')) {
+                    window.location.href = "restaurant-details.html";
+                }  else if (this.classList.contains('book-btn')) {
+                    window.location.href = "table-booking.html";
+                }
+            });
+        });
+    });
+      
+
+     // 📌 Menu Image Mapping (Add Your Menu Images Here)
+const menuImages = {
+    "Shivam Chinese": "images/Street food chinese 1.png",
+    "Radhe Chinese": "images/Street food chinese 2.png",
+    "Dragon's Bite": "images/Street food chinese 3.png",
+    "Street of Manchurian": "images/Street food chinese 4.png",
+    "Desi Manchurian Cart": "images/Street food chinese 5.png",
+    "The Manchaurian Stall": "images/Street food chinese 6.png",
+    "The Manchaurian Stall": "images/Street food chinese 7.png",
+    "Chow Mein Express": "images/Street food chinese 8.png",
+};
+
+// 📌 Function to Show the Menu Modal
+function showMenuModal(restaurantName) {
+    const menuImgSrc = menuImages[restaurantName];
+
+    if (menuImgSrc) {
+        document.getElementById("menuImage").src = menuImgSrc;
+        document.getElementById("menuModal").style.display = "flex";
+    } else {
+        alert("Menu not available!");
+    }
+}
+
+// 📌 Function to Close the Menu Modal
+function closeMenuModal() {
+    document.getElementById("menuModal").style.display = "none";
+    document.getElementById("menuImage").src = ""; // Reset image source when closing
+}
+
+// 📌 Attach Event Listeners to Menu Buttons
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('.menu-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const restaurantName = this.closest('.restaurant-card').querySelector('.restaurant-name').innerText;
+            showMenuModal(restaurantName);
+        });
+    });
+
+    // 📌 Close Modal When Clicking Outside the Image
+    document.getElementById("menuModal").addEventListener("click", function (event) {
+        if (event.target === this) { // Check if clicked outside the menu image
+            closeMenuModal();
+        }
+    });
+});
+</script>
+</body>
+</html>

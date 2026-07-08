@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="shortcut icon" href="images/grubguide.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/lgttt.png" alt="logo"> 
+        </a>
+        <ul class="menu">
+            <li><a href="index.html">Home</a></li>
+            <li class="dropdown">
+                <a href="#" id="locationButton">Location &#9662;</a>
+                <ul class="dropdown-content">
+                    <!-- Ahmedabad -->
+                    <li class="sub-dropdown">
+                        <a href="#">Ahmedabad &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Ahmedabad', 'Sindhu Bhawan')">Sindhu Bhawan</a></li>
+                            <li><a href="#" onclick="setLocation('Ahmedabad', 'Navrangpura')">Navrangpura</a></li>
+                            <li><a href="#" onclick="setLocation('Ahmedabad', 'Satellite')">Satellite</a></li>
+                            <li><a href="#" onclick="setLocation('Ahmedabad', 'SG Highway')">SG Highway</a></li>
+                            <li><a href="#" onclick="setLocation('Ahmedabad', 'New C.G. Road')">New C.G. Road</a></li>
+                            <li><a href="#" onclick="setLocation('Vastrapur')">Vastrapur</a></li>
+                            <li><a href="#" onclick="setLocation('S.G. Highway')">S.G. Highway</a></li>
+                        </ul>
+                    </li>
+                    <!-- Gandhinagar -->
+                    <li class="sub-dropdown">
+                        <a href="#">Gandhinagar &#9656;</a>
+                        <ul class="sub-dropdown-content">
+                            <li><a href="#" onclick="setLocation('Gandhinagar', 'Sargasan')">Sargasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gandhinagar', 'Kudasan')">Kudasan</a></li>
+                            <li><a href="#" onclick="setLocation('Gandhinagar', 'Gift City')">Gift City</a></li>
+                            <li><a href="#" onclick="setLocation('Gandhinagar', 'GH-4')">GH-4</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="register.html">Sign-Up</a></li>
+        </ul>
+    </nav>
+
+    <script>
+        function setLocation(city, area) {
+            const username = localStorage.getItem('username');
+            if (!username) {
+                alert("Please log in first!");
+                return;
+            }
+
+            const location = `${city}, ${area}`;
+            fetch('/api/update-location', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, location })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.message) {
+                    localStorage.setItem('selectedLocation', location);
+                    document.getElementById('locationButton').innerHTML = location + ' &#9662;';
+                } else {
+                    console.error("❌ Failed to update location:", data.error);
+                }
+            })
+            .catch(error => console.error('❌ Error updating location:', error));
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const username = localStorage.getItem('username');
+            if (!username) return;
+
+            fetch(`/api/user-location?username=${username}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.location) {
+                        document.getElementById('locationButton').innerHTML = data.location + ' &#9662;';
+                        localStorage.setItem('selectedLocation', data.location);
+                    } else {
+                        console.warn("⚠️ No saved location found.");
+                    }
+                })
+                .catch(error => console.error('❌ Error fetching location:', error));
+        });
+    </script>
+</body>
+</html>

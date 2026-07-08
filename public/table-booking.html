@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Table</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body id="booking">
+
+    <div class="booking-container">
+        <h2>Reserve Your Table</h2>
+        <form id="bookingForm">
+            <!-- First Row -->
+            <div class="input-container">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                </div>
+            </div>
+        
+            <!-- Second Row -->
+            <div class="input-container">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" name="phone" value="+91 " required maxlength="14"
+                           onfocus="setCaretPosition(this);" 
+                           oninput="validatePhoneNumber(this);">
+                </div>
+                
+                <div class="form-group">
+                    <label for="date">Select Date</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+            </div>
+        
+            <!-- Third Row -->
+            <div class="input-container">
+                <div class="form-group">
+                    <label for="time">Select Time</label>
+                    <input type="time" id="time" name="time" required>
+                </div>
+                <div class="form-group">
+                    <label for="guests">Number of Guests</label>
+                    <select id="guests" name="guests" required>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6+">6+ People</option>
+                    </select>
+                </div>
+            </div>
+        
+            <!-- Submit Button -->
+            <button type="submit" class="reserve-btn">Book Now</button>
+        </form>
+        
+
+        <div id="confirmationMessage" class="hidden">
+            <p>✅ Your table has been booked successfully!</p>
+        </div>
+    </div>
+
+  
+    <script>
+        document.getElementById("bookingForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission
+        
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let phone = document.getElementById("phone").value.trim();
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+            let guests = document.getElementById("guests").value;
+        
+            // Validate phone number
+            validatePhoneNumber(document.getElementById("phone"));
+        
+            // Validate future date selection
+            let today = new Date().toISOString().split("T")[0];
+            if (date < today) {
+                alert("❌ Please select a valid future date.");
+                return;
+            }
+        
+            // Store booking data in localStorage (or send to backend)
+            let bookingData = { name, email, phone, date, time, guests };
+            localStorage.setItem("booking", JSON.stringify(bookingData));
+        
+            // Show confirmation message
+            let confirmation = document.getElementById("confirmationMessage");
+            confirmation.classList.remove("hidden");
+            confirmation.innerHTML = `<p>✅ Thank you, ${name}! Your table is reserved for ${date} at ${time}.</p>`;
+        
+            // Clear form after submission
+            document.getElementById("bookingForm").reset();
+        
+            // ✅ Redirect back to the previous page after 2 seconds
+            setTimeout(() => {
+                const previousPage = localStorage.getItem("previousPage") || "index.html"; // Default to home page
+                window.location.href = previousPage;
+            }, 2000); // 2-second delay for confirmation message
+        });
+        
+
+        function validatePhoneNumber(input) {
+            // Ensure "+91 " is always present
+            if (!input.value.startsWith("+91 ")) {
+                input.value = "+91 ";
+            }
+    
+            // Remove non-numeric characters except the first 4 characters "+91 "
+            let numbersOnly = input.value.replace(/\D/g, '').substring(2, 12); // Extract only 10 digits
+    
+            // Limit input to "+91 XXXXXXXXXX" (14 characters)
+            input.value = "+91 " + numbersOnly;
+    
+            // Prevent deletion of "+91 "
+            if (input.value.length < 4) {
+                input.value = "+91 ";
+            }
+        }
+    
+        function setCaretPosition(input) {
+            // Move cursor position after "+91 " when focusing
+            setTimeout(() => {
+                input.selectionStart = input.selectionEnd = input.value.length;
+            }, 0);
+        }
+    </script>
+</body>
+</html>

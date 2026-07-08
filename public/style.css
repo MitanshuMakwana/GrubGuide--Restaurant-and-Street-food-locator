@@ -1,0 +1,2013 @@
+/* @import url(https://fonts.google.com/specimen/Playwrite+AU+SA);
+@import url(https://fonts.google.com/specimen/Playwrite+VN);
+@import url(https://fonts.google.com/specimen/Kanit); */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display&family=Kanit&display=swap');
+
+
+* {
+    font-family: Playwrite AU SA, Playwrite VN, Kanit, sans-serif;
+  margin: 0;
+  padding: 0;
+    box-sizing: border-box;
+}
+body {
+    /* background-color:  #fcc8c8ee; */
+    /* background-image:  url("images/cly6.jpg"); */
+    background-size: cover;
+    font-size: 16px;
+   min-height: 100vh;
+    /* color: #fffefe; */
+}
+.navbar{
+    width: 100%;
+    background-color: transparent;
+    overflow: visible;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 50px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    border-radius: 0 0 30px 30px;
+}
+
+.navbar:hover{
+    transition: 0.3s;
+    /* box-shadow: 4px 6px 9px #ececeb; */
+}
+
+.navbar .logo{
+    width: 180px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: bold;
+    text-decoration: none;
+    /* mix-blend-mode:  */
+}
+.navbar .logo img{
+    width: 100%;
+    mix-blend-mode: color-burn;
+}
+
+
+.menu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+}
+
+.menu li{
+    list-style: none;
+    position: relative;
+}
+
+.menu li a{
+    font-size: 20px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: #f8f6f1;                /*nav bar text color*/
+    text-shadow: 4px 6px 20px #5c5c5c;
+    text-decoration: none;
+    transition: 0.3s;
+    /* padding: 10px 15px; */
+    /* border-radius: 5px; */
+}
+
+.menu li a:hover{
+    color:  #f8f6f1 ;
+    text-shadow: 4px 6px 20px #965d02;
+}
+
+.menu li::before {
+    position: absolute;
+    content: '';
+    width: 0%;
+    height: 3px;
+    background-color:#f89900;
+    bottom: -5px;
+    border-radius: 5px;
+    transition: 0.3s;  
+}
+
+.menu li:hover:before{
+    width: 100%;
+}
+
+
+#button{
+    padding: 15px 40px;
+    background-color: #f89900;
+    color: #ffffff;
+    outline: none;
+    border:none;
+    border-radius: 30px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor : pointer; 
+    transition: 0.3s;
+    margin-top: 10px;    
+    transition: background-color 0.3s ease;
+
+}
+
+#button:hover{
+    background-color: #0a0a0a;
+    box-shadow: 1px 3px 5px #eeeeee;
+    color: #f89900;
+    transition: 0.3s;
+}
+
+#button:active{
+    transform: scale(0.95);
+}
+
+.home {
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    background-image:  url("images/cly4.jpg"); /* Replace with your image */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: left;
+    padding-left: 120px;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+
+.home-txt h1{
+    font-size: 80px;
+    color: #ffffff;
+}
+
+.home-txt h1 span{
+    color: #f39909;
+}
+
+.home-txt h3{
+    font-size: 30px;
+    color: #f89900;
+}
+
+.home-txt h3 span{
+    color: #ffffff;
+}
+
+/* Dropdown Menu Styling */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #141414;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    z-index: 9999; /* Higher than navbar */
+    top: 120%; /* Pushes the dropdown below the navbar */
+    left: 0;
+    padding: 0;
+}
+
+.dropdown-content li {
+    list-style: none;
+}
+
+.dropdown-content li a {
+    color: #f8f6f1;
+    padding: 10px 15px;
+    text-decoration: none;
+    display: block;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s;
+}
+
+.dropdown-content li:last-child a {
+    border-bottom: none;
+}
+
+.dropdown-content li a:hover {
+    background-color: #f89900;
+    color: #fff;
+}
+
+/* Show dropdown on hover */
+.dropdown:hover .dropdown-content {
+    display: block;
+    transition: 0.9s;
+}
+
+/* Sub-dropdown styling */
+.sub-dropdown {
+    position: relative;
+}
+
+.sub-dropdown-content {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 0;
+    background-color: #141414;
+    padding: 0;
+    list-style: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sub-dropdown:hover .sub-dropdown-content {
+    display: block;
+}
+
+.sub-dropdown-content li a {
+    padding: 10px 20px;
+    display: block;
+    text-decoration: none;
+    color: #f8f6f1;
+}
+
+.sub-dropdown-content li a:hover {
+    background-color: #141414;
+}
+
+
+
+.menu li{
+    list-style: none;
+    position: relative;
+    transform: translateY(90px);
+    opacity: 0;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.20s);
+
+}
+
+
+
+@keyframes scrollTop{
+    0%{
+        transform: translateY(90px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.home-txt h1{
+    transform: translateX(-90px);
+    opacity: 0;
+    animation: scrollRight 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes scrollRight{
+    0%{
+        transform: translateX(-90px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.home-txt h2{
+    transform: translateX(-90px);
+    opacity: 0;
+    animation: scrollRight 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes scrollRight{
+    0%{
+        transform: translateX(-90px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+
+.home-txt p, .home-img{
+    transform: translateX(90px);
+    opacity: 0;
+    animation: scrollLeft 1s forwards;
+    animation-delay: 0.5s;
+}
+
+@keyframes scrollLeft{
+    0%{
+        transform: translateX(90px);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Footer Section */
+.footer {
+    background-color: #333;
+    color: #fff;
+    padding: 30px;
+    text-align: center;
+    padding-bottom: 40px;
+}
+
+.link-container {
+    display: flex;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.link {
+    margin: 15px;
+    flex-basis: 22%; /* Adjust for 4 items in a row */
+    text-align: left;
+}
+
+h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #4CAF50;
+}
+
+h2 {
+    font-size: 22px;
+    color: #ffeb3b;
+}
+
+p {
+    font-size: 14px;
+    color: #bbb;
+}
+
+/* Button Styling */
+.btn {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}
+
+/* Image Row */
+.image-row {
+    display: flex;
+    justify-content: space-evenly;
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+.image-row img {
+    width: 120px;
+    height: auto;
+    margin: 0 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-row img:hover {
+    transform: scale(1.1);
+    transition: 0.3s ease-in-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .link-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .link {
+        margin: 10px 0;
+        flex-basis: 80%; /* Adjust width on smaller screens */
+    }
+
+    .image-row {
+        flex-direction: column;
+    }
+
+    .image-row img {
+        width: 80%; /* Adjust width for small screens */
+        margin-bottom: 10px;
+    }
+}
+
+/* Copyright Section */
+.footer p {
+    font-size: 14px;
+    color: #bbb;
+    margin-top: 10px; /* Adjust this value for top margin */
+    margin-bottom: 20px; /* Add some bottom margin */
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.social-icons a {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;              /* Set equal width */
+        height: 40px;             /* Set equal height */
+        background-color: #000;
+        color: white;
+        font-size: 20px;
+        border-radius: 50%;       /* Makes it a circle */
+        text-decoration: none;
+        margin: 0 8px;            /* Optional spacing between icons */
+        transition: transform 0.6s ease, background-color 0.6s ease, color 0.6s ease;;
+    }
+    
+
+.social-icons a:hover {
+    background-color: #73f077dc;
+    color: #ffffff;
+    transform: scale(1.4);
+}
+
+
+/* Login Page */
+#login {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url(images/loginbg.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Login Container with Blur Effect */
+.login-container {
+    align-content: center;
+    justify-content: center;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgb(17, 16, 16);
+    width: 450px;
+    text-align: center;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.20s);
+}
+
+/* Heading Styles */
+.login-container h2 {
+    margin-bottom: 2rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: bolder;
+    font-size: 45px;
+}
+
+/* Label Styles for Input Fields */
+.inputBox label {
+    display: block;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Input Field Styles */
+.inputBox {
+    position: relative;
+    width: 100%;
+    margin: 30px 0px;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.30s);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.inputBox input {
+    width: 100%;
+    height: 60px;
+    padding: 0 1rem;
+    background: transparent;
+    border: 2px solid rgba(0, 0, 0, 0.521);
+    outline: none;
+    border-radius: 40px;
+    font-size: 18px;
+    color: #fffdfd;
+    transition: all 0.3s;
+    box-shadow: 4px 6px 20px rgb(0, 0, 0);
+}
+
+.inputBox input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.login-container input:focus {
+    outline: 2px solid rgb(255, 255, 255);
+}
+
+/* Remember and Forget Section */
+.remember_forget {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 16px;
+    color: rgb(0, 0, 0);
+}
+
+/* Remember Me Checkbox */
+.remember_forget label input {
+    color: rgb(0, 0, 0);
+    margin-right: 0.5rem;
+}
+
+/* Sign-Up Link */
+.remember_forget a {
+    color: #ffd900;
+    text-decoration: none;
+}
+
+.remember_forget a:hover {
+    text-decoration: underline;
+    font-weight: bolder;
+}
+
+/* Button Styles */
+.login-container .btn {
+    width: 100%;
+    padding: 1.2rem;
+    background: black;
+    box-shadow: 4px 6px 20px rgb(0, 0, 0);
+    border: none;
+    border-radius: 40px;
+    color: rgb(212, 212, 212);
+    font-size: 22px;
+    font-weight: bolder;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.35s);
+}
+
+.login-container .btn:hover {
+    background: #000000;
+    color: #ffffff;
+    text-shadow:  4px 6px 10px white;
+}
+
+.login-container .btn:focus {
+    outline: 2px solid #000000;
+}
+
+.login-container .btn:active {
+    transform: translateY(0px);
+}
+
+/* Register Link */
+.login-container .register {
+    margin-top: 1.5rem;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.login-container .register p a {
+    color: #ffd900;
+    text-decoration: none;
+    font-weight: lighter;
+}
+
+.login-container .register p a:hover {
+    text-decoration: underline;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+
+/* Register Page */
+#register {
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url(images/registerbg.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Register Container */
+.register-container {
+    align-content: center;
+    justify-content: center;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgb(0, 0, 0);
+    width: 600px;
+    text-align: center;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.20s);
+}
+
+.register-container h2{
+    color: #ffffff;
+    /* margin-bottom: 2rem; */
+    text-transform: uppercase;
+    font-weight: bolder;
+    font-size: 40px;
+}
+
+/* Flexbox Row for Inputs */
+.registerBox-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 20px 0;
+}
+
+.registerBox-row .registerBox {
+    width: 48%;
+    position: relative;
+    height: 50px;
+}
+
+/* Label Above Input */
+.registerBox label {
+    display: block;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Register Container */
+.registerBox {
+    position: relative;
+    height: 50px;
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Password container to position the eye button inside */
+.password-container {
+    position: relative;
+}
+
+/* Eye button inside the password input container */
+/* .eye-btn {
+    position: absolute;
+    right: 10px;
+    top: 56px;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    color: #000;
+} */
+
+/* Other styles remain unchanged */
+.registerBox input {
+    width: 100%;
+    height: 100%;
+    padding: 0 1rem;
+    background: transparent;
+    border: 2px solid rgba(0, 0, 0, 0.521);
+    outline: none;
+    border-radius: 40px;
+    font-size: 16px;
+    color: #fffdfd;
+    padding: 20px;
+    transition: all 0.3s;
+    box-shadow: 4px 6px 20px #000000;
+}
+
+
+.registerBox input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.register-container input:focus {
+    outline: 2px solid rgb(255, 255, 255);
+}
+
+/* Remember Me Section */
+.remember_me {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1rem 0;
+    font-size: 14px;
+    color: #ffd900;
+}
+
+.remember_me label input {
+    color: rgb(0, 0, 0);
+    margin-right: 0.5rem;
+}
+
+/* Sign-Up Link */
+.remember_me a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.remember_me a:hover {
+    text-decoration: underline;
+    font-weight: bolder;
+}
+
+/* Button Styles */
+.register-container .btn {
+    width: 100%;
+    padding: 1rem;
+    background: black;
+    box-shadow: 4px 6px 20px rgb(0,0,0);
+    border: none;
+    border-radius: 40px;
+    color: rgb(212,212,212);
+    font-size: 22px;
+    font-weight: bolder;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.35s);
+}
+
+.register-container .btn:hover {
+    background: #000000;
+    color: #ffffff;
+    text-shadow: 2px 3px 9px white;
+}
+
+.register-container .btn:focus {
+    outline: 2px solid #000000;
+}
+
+.register-container .btn:active {
+    transform: translateY(0px);
+}
+
+/* Login Link */
+.register-container .lgn {
+    margin-top: 1rem;
+    color: #ffffff;
+    text-decoration: none;
+    text-align: center;
+    font-weight: bold;
+}
+
+.register-container .lgn p a {
+    color: #ffd900;
+    text-decoration: none;
+    font-weight: lighter;
+}
+
+.register-container .lgn p a:hover {
+    text-decoration: underline;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* Explore Button */
+ #explore{
+    /* background-image: url("images/exbg2.jpg"); */
+    background: linear-gradient(135deg, #1a1a1a, #000000);
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* font-family: Arial, sans-serif; */
+    height: 100vh;
+    display: flex;
+    padding-top: 60px;
+  }
+
+
+  /* Left and Right Halves */
+  .left, .right {
+    width: 50%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    
+  }
+
+  /* Vertical Divider */
+  .divider {
+    width: 2px;
+    background-color: transparent;
+    height: 100vh;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  /* Box Styling */
+  .box {
+    width: 400px;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    border-radius: 200px;
+    overflow: hidden;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    box-shadow: 0 4px 15px #f7eded;
+    animation: scrollLeft 0.8s forwards;
+    animation-delay: calc(var(--i) * 0.30s);
+  }
+
+  /* Street Food Box */
+  .street-food {
+    background-color: #161616ee;
+  }
+
+  /* Restaurant Box */
+  .restaurant {
+    background-color: #161616ee;
+  }
+
+  /* Image Styling */
+  .box img {
+    width: 350px;
+    height: 350px;
+    border-radius: 200px;
+    object-fit: cover;
+  }
+
+  /* Hover Effect */
+  .box:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+    box-shadow: 0 0 15px #f7eded;
+    transition: 0.4s;
+  }
+
+  /* Text Overlay */
+  .label {
+    margin-top: 30px;  /* Text space from the box */
+    color: rgb(255, 255, 255);
+    text-decoration: underline;
+    font-style: italic;
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    text-shadow: 1px 1px 6px rgba(179, 179, 179, 0.986);
+    cursor: pointer;
+  }
+  
+
+  /* Responsive Design */
+  @media (max-width: 600px) {
+    body {
+      flex-direction: column;
+    }
+
+    .left, .right {
+      width: 100%;
+      height: 50vh;
+    }
+
+    .divider {
+      width: 100%;
+      height: 2px;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+    /* Top Navigation Bar Styles */
+    /* .top-nav {
+        width: 100%;
+        background-color: #333;
+        overflow: hidden;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1000;
+    }
+    
+    .top-nav .logo {
+        color: #fff;
+        font-size: 24px;
+        font-weight: bold;
+        text-decoration: none;
+    }
+    
+    .top-nav .nav-links {
+        display: flex;
+    }
+    
+    .top-nav .nav-links a {
+        color: #ee0000;
+        text-decoration: none;
+        padding: 10px 20px;
+        font-size: 18px;
+        display: flex;
+        align-items: center;
+        font-weight: 500;
+        text-transform: uppercase;
+        text-shadow: 4px 6px 20px #000000;
+        transition: 0.3s;
+    }
+    
+    .top-nav .nav-links a i {
+        margin-right: 8px;
+    }
+    
+    .top-nav .nav-links a:hover {
+        color: #b700ff ;
+        text-shadow: 4px 6px 20px #1a1919;
+    }
+
+    .top-nav .nav-links ::before {
+        position: absolute;
+        content: '';
+        width: 0%;
+        height: 3px;
+        background-color:#8c00ff;
+        bottom: -5px;
+        border-radius: 5px;
+        transition: 0.3s;  
+    }
+    
+    .top-nav .nav-links :hover:before{
+        width: 100%;
+    } */
+    
+    /* Street Food */
+    #street-food {
+        background: linear-gradient(135deg, #1a1a1a, #000000);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding-top: 60px;
+    }
+
+  /* Restro Food */
+
+  #restaurant-food {
+    background: linear-gradient(135deg, #1a1a1a, #000000);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding-top: 60px;
+}
+
+  #restaurant-food h1 , #street-food h1 {
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    text-decoration: underline;
+    text-decoration-color: #797776;
+    font-size: 2.8rem;
+    /* font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; */
+    color: #dbd5ca;
+    text-shadow: 4px 6px 10px rgba(165, 153, 153, 0.3);
+    margin-top: 80px;
+    margin-bottom: 40px;
+}
+
+ /* Food Container Grid */
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns */
+    gap: 30px;
+    justify-items: center;
+    align-items: center;
+    max-width: 800px;
+    margin: 30px auto;
+}
+
+/* Food Item (Button + Label) */
+.food-item {
+    text-align: center;
+    list-style: none;
+    position: relative;
+    transform: translateY(90px);
+    opacity: 0;
+    animation: scrollLeft 0.6s forwards;
+    animation-delay: calc(var(--i) * 0.25s);
+}
+
+/* Button Design */
+.food-btn {
+    background-color: rgb(22, 19, 19);
+    border: none;
+    width: 200px;
+    height: 200px;
+    box-shadow: 4px 5px 15px #f0ebeb;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    border-radius: 154px;
+}
+
+.food-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ebe9e7;
+    transition: 0.4s;
+}
+
+/* Food Images */
+.food-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 164px;
+}
+
+/* Food Labels */
+.food-label {
+    margin-top: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    font-style: italic;
+    text-shadow: 0 5px 15px #e4e0da;
+    color: #f1f1f0;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    transform: translateY(90px);
+    opacity: 0;
+    animation: scrollTop 0.9s forwards;
+    animation-delay: calc(var(--i) * 0.25s);
+}
+
+
+/* Basic Reset */
+#about{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+    background:  linear-gradient(to Right,#1a1415,rgb(0, 0, 0));
+    padding: 20px;
+}
+
+/* Container for Flex Layout */
+.about-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+   
+    padding-top: 150px;
+}
+
+/* About Box Styling */
+.about-box {
+    width: 50%;
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    border-left: 6px solid #ff9800;
+}
+
+.about-box h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.about-box p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Image Styling */
+.image-box img {
+    width: 400px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-box, .image-box img {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+/* Fullscreen Login Overlay */
+#loginOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Centered Login Form */
+#loginOverlay form {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+    width: 400px;
+    text-align: center;
+}
+
+#loginOverlay h2 {
+    margin-bottom: 1.5rem;
+    color: #ffffff;
+    font-size: 35px;
+}
+
+#loginOverlay .inputBox {
+    margin-bottom: 1.5rem;
+}
+
+#loginOverlay input {
+    width: 100%;
+    padding: 0.8rem;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+#loginOverlay .btn {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #ff9900;
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#loginOverlay .btn:hover {
+    background-color: #cc7a00;
+}
+
+
+/* Generic Styles */
+#body-restaurant {
+    font-family: Arial, sans-serif;
+    margin-top: 120px;
+    padding: 20px;
+    background: linear-gradient(to right, #1a1415, #000000);
+    overflow-x: hidden;
+}
+
+.title h1 {
+    font-size: 50px;
+    color: #f1f1f1;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Rotating Image */
+.rotating{
+    position: fixed;
+    right: -350px;
+    top: 55%;
+    transform: translateY(-50%);
+    width: 750px;
+    opacity: 0.8;
+    animation: rotate 20s linear infinite;
+    z-index: -1;
+}
+
+/* Rotation Animation */
+@keyframes rotate {
+    from {
+        transform: translateY(-50%) rotate(0deg);
+    }
+    to {
+        transform: translateY(-50%) rotate(360deg);
+    }
+}
+
+/* Restaurant Container */
+.restaurant-container {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    align-items: center;
+}
+
+/* Generic Card Styles */
+.restaurant-card {
+    display: flex;
+    width: 90%;
+    background-color: #161616ee;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.5s;
+    height: 250px; /* Increase the height */
+    align-items: center; /* Vertically align content */
+}
+
+.restaurant-card:hover {
+    transform: scale(1.02);
+    border-bottom: 4px solid #ff9800;
+    transition: 0.4s;
+}
+
+.restaurant-image img {
+    width: 250px;
+    margin-left: 30px;
+    height: 100%; /* Ensure the image covers the height of the card */
+    object-fit: cover;
+}
+
+.restaurant-details {
+    padding: 20px 130px; /* Add extra padding on the right */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px; /* Space between name, location, and timing */
+    margin-left: 20px; /* Shift the details section slightly to the right */
+}
+
+/* Restaurant Timing */
+.restaurant-timing {
+    font-size: 1em;
+    color: #bbb;
+    margin-top: 5px;
+    font-style: italic; /* Optional: makes it visually distinct */
+}
+
+.restaurant-name {
+    font-size: 2em; /* Slightly larger font */
+    margin-bottom: 10px;
+    color: #e9e9e9;
+}
+
+.restaurant-location {
+    font-size: 1.2em; /* Increase font size slightly */
+    color: #aaa; /* Adjust color for better contrast */
+}
+
+/* Action Buttons Container */
+.restaurant-actions {
+    display: flex;
+    gap: 15px; /* Space between buttons */
+    margin-top: 15px; /* Space between timing and buttons */
+}
+
+/* Buttons */
+.action-button {
+    padding: 10px 20px;
+    font-size: 1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Specific Button Styles */
+/* .view-btn {
+    background-color: #4caf50; /* Green */
+    /* color: white;
+} */ 
+
+.menu-btn {
+    background-color: #2196f3; /* Blue */
+    color: white;
+}
+
+.book-btn {
+    background-color: #ff9800; /* Orange */
+    color: white;
+}
+
+.rate-btn {
+    background-color: #f44336; /* Red */
+    color: white;
+}
+
+/* Hover Effect */
+.action-button:hover {
+    transform: scale(1.1);
+    opacity: 0.9;
+}
+
+
+/* .back-button-container {
+    margin: 50px 60px;
+}
+
+.back-btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.back-btn:hover {
+    background-color: #45a049;
+} */
+
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrapper input {
+    padding-left: 40px; /* Space for the eye icon */
+    width: 100%;
+}
+
+.eye-icon {
+    position: absolute;
+    left: 10px;
+    color: white; /* Adjust color as needed */
+    font-size: 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: 0.3s ease;
+}
+
+.eye-icon:hover {
+    color: #ddd;
+}
+
+
+
+/* .user-initials {
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.user-dropdown-menu {
+    position: absolute;
+    right: 0;
+    background: white;
+    color: black;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    padding: 10px;
+    display: none;
+}
+
+.user-dropdown-menu.show {
+    display: block;
+} */
+
+ 
+
+/* Background Styling */
+/* Booking Page Background */
+#booking {
+    background: #3a3939;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url(images/table1.jpg);
+    background-size: cover;
+    background-position: center;
+}
+
+/* Booking Container */
+.booking-container {
+    align-content: center;
+    justify-content: center;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 2rem;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgb(0, 0, 0);
+    width: 600px;
+    text-align: center;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.20s);
+}
+
+/* Headings */
+.booking-container h2 {
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: bolder;
+    font-size: 40px;
+    margin-bottom: 2rem;
+}
+
+/* Input Fields - Two in One Row */
+.input-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Each Input Group */
+.form-group {
+    width: 48%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+.form-group label {
+    text-align: left;
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Input & Select Styling */
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 50px;
+    padding: 0 1rem;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 40px;
+    font-size: 16px;
+    color: #fffdfd;
+    transition: all 0.3s;
+    box-shadow: 4px 6px 20px #000000;
+}
+
+/* Placeholder Text */
+.form-group input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Focus Effect */
+.form-group input:focus {
+    outline: 2px solid #ffffff;
+}
+
+/* Full-width Inputs (If Needed) */
+.full-width {
+    width: 100%;
+}
+
+/* Button */
+.reserve-btn {
+    width: 100%;
+    padding: 12px;
+    background: black;
+    box-shadow: 4px 6px 20px rgb(0, 0, 0);
+    border: none;
+    border-radius: 40px;
+    color: white;
+    font-size: 22px;
+    font-weight: bolder;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reserve-btn:hover {
+    background: #ffd700;
+    color: black;
+    text-shadow: 2px 3px 9px white;
+}
+
+/* Confirmation Message */
+.hidden {
+    display: none;
+}
+
+#confirmationMessage {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(0, 255, 0, 0.2);
+    border-radius: 10px;
+    color: rgb(0, 0, 0);
+    font-size: 16px;
+}
+
+/* Phone Input Styling */
+.phone-input {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background: transparent;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 40px;
+    padding: 12px;
+    box-shadow: 4px 6px 20px #000000;
+}
+
+/* Country Code Styling */
+.country-code {
+    font-size: 16px;
+    font-weight: bold;
+    color: #ffffff;
+    margin-right: 10px;
+}
+
+/* Input Box Styling */
+.phone-input input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #fffdfd;
+}
+
+/* Placeholder Color */
+.phone-input input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Ensures text is visible in the dropdown */
+.form-group select {
+    color: white !important; /* Ensures text is white */
+    background-color: transparent !important; /* Background contrast */
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 40px;
+    padding: 10px;
+    font-size: 16px;
+    box-shadow: 4px 6px 20px #000000;
+}
+
+/* Fixes greyed-out options */
+.form-group select option {
+    color: black !important; /* Ensures dropdown options are visible */
+    background-color: white !important; /* Keeps contrast */
+    font-weight: normal;
+}
+
+/* Remove default dropdown appearance */
+.form-group select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+}
+
+/* Restaurant Rating (Top Right Corner) */
+
+/* Styling for star ratings */
+.single-star {
+    background-color: #ff9800;  /* Makes the background transparent */
+    border-radius: 10px; /* Rounds the edges */
+    box-shadow: 4px 6px 20px rgb(252, 249, 249);
+    padding: 5px; /* Adds some spacing inside */
+    position: absolute; /* Keeps it positioned as per requirement */
+    top: 10px; 
+    right: 10px; 
+    font-size: 20px; 
+    color: #000000; /* Text color */
+}
+
+.user-rating {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+.user-rating .star {
+    font-size: 24px;
+    color: rgb(253, 236, 0);
+    cursor: pointer;
+}
+
+.user-rating .star.filled {
+    color: gold;
+}
+
+.restaurant-card .overall-rating {
+    background-color:rgba(255, 255, 255, 0.342);;  /* Transparent background */
+    box-shadow:4px 6px 20px rgba(255, 255, 255, 0.342) ; /* Light border */
+    border-radius: 8px; /* Rounded edges */
+    padding: 5px 10px; /* Inner spacing */
+    position: absolute; 
+    top: 10px; 
+    right: 10px; 
+    font-size: 18px; 
+    color: #ffee00; /* Gold star & rating color */
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 5px; /* Spacing between star and number */
+}
+.restaurant-card .overall-rating .star {
+    font-size: 20px; /* Star size */
+}
+
+
+/* Apply background similar to login page */
+#rating {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: url('images/rating2.jpg') no-repeat center center/cover;
+}
+
+/* Rating Container (Same as login box) */
+.rating-container {
+    align-content: center;
+    justify-content: center;
+    background-color: transparent;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 3rem;
+    border-radius: 30px;
+    box-shadow: 0 0 30px rgb(17, 16, 16);
+    width: 450px;
+    text-align: center;
+    animation: scrollTop 0.5s forwards;
+    animation-delay: calc(var(--i) * 0.20s);
+}
+
+/* Title */
+.rating-container h2 {
+    margin-bottom: 10px;
+    font-size: 24px;
+}
+
+.rating-container h3 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+/* Stars Container */
+.rating-stars {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+/* Stars Wrapper */
+.stars {
+    display: flex;
+    position: relative;
+}
+
+/* Default Star Style */
+.star {
+    font-size: 40px;
+    cursor: pointer;
+    color: gray; /* Default color */
+    transition: color 0.2s ease-in-out;
+    position: relative;
+    display: inline-block;
+}
+
+/* Full Star Fill */
+.star.filled {
+    color: gold;
+}
+
+/* Fractional Star Filling */
+.star.fractional::before {
+    content: "★"; 
+    position: absolute;
+    left: 0;
+    width: var(--fill-percent, 0%);
+    overflow: hidden;
+    color: gold;
+    transition: width 0.2s ease-in-out;
+}
+
+/* Numeric Rating Display */
+#numeric-rating {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+    min-width: 50px; /* Ensures number stays aligned */
+    text-align: center;
+    margin-left: 10px;
+}
+
+/* Comment Box */
+textarea {
+    background-color: transparent;
+    box-shadow: 4px 6px 20px rgb(0, 0, 0);
+   color: #ffffff;
+    width: 90%;
+    height: 80px;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    resize: none;
+    font-size: 14px;
+}
+
+textarea::placeholder {
+    color: rgb(104, 104, 104);
+}
+
+/* Submit Button */
+.rating-btn {
+    background: gold;
+    color: black;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.rating-btn:hover {
+    background: darkgoldenrod;
+}
+
+/* Centering Rating Section */
+.rating-container {
+    text-align: center;
+}
+    
+.menu-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between image and text */
+    padding: 10px 15px;
+}
+
+.menu-icon {
+    width: 20px;  /* Adjust size */
+    height: 20px;
+}
+
+
+
+
+
+/* Style for Menu Modal */
+.menu-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Zoom Effect on Menu Image */
+.menu-modal-content {
+    box-shadow: 4px 6px 20px rgba(0, 0, 0, 0.288);
+    max-width: 90%;
+    max-height: 80%;
+    border-radius: 10px;
+    transition: transform 0.5s ease-in-out,box-shadow 0.5s ease-in-out;
+}
+
+.menu-modal-content:hover {
+    transform: scale(1.215); /* Increases size on hover */
+    box-shadow: 4px 6px 20px rgba(255, 255, 255, 0.699);
+}
+
+/* .close {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+} */
+
+
+/* Join Us Page Styles */
+.joinus-container {
+    width: 400px;
+    margin: 50px auto;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.joinus-container h2 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.joinus-container label {
+    display: block;
+    color: #ddd;
+    margin: 10px 0 5px;
+    text-align: left;
+}
+
+.joinus-container input,
+.joinus-container select {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: #222;
+    color: #fff;
+    font-size: 16px;
+}
+
+.joinus-container input[type="file"] {
+    background: none;
+    border: 1px solid #555;
+    padding: 5px;
+}
+
+.joinus-container button {
+    width: 100%;
+    padding: 10px;
+    background: #ff6b00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.joinus-container button:hover {
+    background: #e65c00;
+}
+
+
+
+#contact-page {
+    background-image: url('images/contact5.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   
+}
+
+.contact-heading {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #45a049;
+    margin-top: 20px;
+    margin-bottom: 50px;
+    text-shadow: 4px 6px 20px #45a049a8;
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px 40px;
+}
+
+.team-card {
+    background: transparent;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 5px 8px 20px #45a049a8;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-5px);
+}
+
+.team-card h3 {
+    margin-bottom: 10px;
+    font-size: 1.6rem;
+    color: #45a049;
+}
+
+.team-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #45a049;
+}
+
+.team-card p {
+    margin: 6px 0;
+    font-size: 0.95rem;
+    color: #ffffff;
+}
+
+.team-card p strong {
+    color: #45a049; /* Example color for all <strong> tags */
+}
+
+
+.mail-button {
+    margin-top: 12px;
+    display: inline-block;
+    padding: 8px 14px;
+    background-color: #45a049;
+    box-shadow: 4px 6px 9px #45a049be;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.mail-button:hover {
+     background: #ffffff;
+    color: #45a049; 
+    text-shadow: 2px 3px 9px #45a049be; 
+    transition: transform 0.5s ease;
+}
+
+@media screen and (max-width: 768px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
