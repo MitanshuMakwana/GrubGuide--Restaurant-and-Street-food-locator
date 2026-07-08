@@ -130,7 +130,7 @@ PROJECT/
 ├── README.md
 └── server.js
 ```
-```
+
 ## Screenshots
 
 ### Home Page
